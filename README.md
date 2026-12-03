@@ -17,20 +17,29 @@ Users can provide a YouTube URL or upload a local audio/video file. The applicat
 
 Instead of manually watching lengthy recordings, users can quickly understand the content and interact with the transcript through an AI-powered chat interface.
 
+## 📸 Application Preview
+
+<p align="center">
+  <img src="screenshots/dashboard.png" alt="AI Meeting and Video Intelligence Assistant Dashboard" width="100%">
+</p>
+
 ## ✨ Features
 
 ### 1. Multiple Input Sources
+
 - Process YouTube videos through their URLs.
 - Upload local audio and video files.
 - Download YouTube audio using `yt-dlp`.
 - Convert audio into standardized 16 kHz mono WAV format.
 
 ### 2. Multilingual Speech-to-Text
+
 - **English:** Local transcription using OpenAI Whisper.
 - **Hinglish:** Sarvam AI's `saaras:v2.5` speech-to-text-translate API converts Hindi-English mixed speech into English text.
 - Automatic audio chunking for handling longer recordings.
 
 ### 3. AI-Powered Content Analysis
+
 Powered by Mistral AI (`mistral-small-latest`):
 
 - Generate meaningful titles.
@@ -40,12 +49,15 @@ Powered by Mistral AI (`mistral-small-latest`):
 - Highlight unresolved questions and follow-ups.
 
 ### 4. Map-Reduce Summarization
+
 Handles lengthy transcripts by:
+
 - Splitting transcripts into manageable chunks.
 - Generating individual summaries for each chunk.
 - Combining those summaries into a final coherent summary.
 
 ### 5. RAG-Based Video Chat
+
 Ask questions directly about the processed video.
 
 - Generate local embeddings using HuggingFace `all-MiniLM-L6-v2`.
@@ -56,6 +68,7 @@ Ask questions directly about the processed video.
 - Instruct the model to acknowledge when information is unavailable in the transcript.
 
 ### 6. Interactive Interfaces
+
 - Streamlit-based web application.
 - Custom dark-themed interface.
 - Terminal-based CLI application.
@@ -117,19 +130,19 @@ Ask questions directly about the processed video.
    +----+------+       Text Chunking
    |    |      |            |
  Title Summary Insights  Embeddings
-        |                 |
-        |              ChromaDB
-        |                 |
+        |                   |
+        |                ChromaDB
+        |                   |
         |             Similarity Search
         |              Top 4 Chunks
-        |                 |
-        |              Mistral AI
-        |                 |
-        |             Contextual Q&A
-        |                 |
-        +---------+-------+
+        |                   |
+        |                Mistral AI
+        |                   |
+        |               Contextual Q&A
+        |                   |
+        +---------+---------+
                   |
-           STREAMLIT UI
+             STREAMLIT UI
 ```
 
 ## 📂 Project Structure
@@ -142,7 +155,6 @@ Video-AI-Assistant/
 ├── requirements.txt        # Python dependencies
 │
 ├── core/
-│   ├── audio_processor.py  # Audio processing is implemented in utils/
 │   ├── transcriber.py      # Whisper and Sarvam transcription
 │   ├── summarizer.py       # Title generation and Map-Reduce
 │   ├── extractor.py        # Action items and decision extraction
@@ -152,7 +164,11 @@ Video-AI-Assistant/
 ├── utils/
 │   └── audio_processor.py  # Downloading, conversion and chunking
 │
+├── screenshots/
+│   └── dashboard.png       # Application dashboard screenshot
+│
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -185,11 +201,13 @@ python -m venv .venv
 Activate it:
 
 **Windows:**
+
 ```bash
 .venv\Scripts\activate
 ```
 
 **macOS/Linux:**
+
 ```bash
 source .venv/bin/activate
 ```
@@ -204,16 +222,31 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root directory.
 
-Add your API credentials using the variable names expected by the application:
+Add your API credentials using the variable names configured in your source code:
 
 ```env
 MISTRAL_API_KEY=your_mistral_api_key
 SARVAM_API_KEY=your_sarvam_api_key
 ```
 
-**Important:** Check the corresponding configuration in the source code for the exact environment variable names. Never commit your actual `.env` file or expose API credentials publicly.
+**Important:** Verify the exact environment variable names in your application code before configuring them. Never commit your actual `.env` file or expose API credentials publicly.
 
-### 5. Run the Application
+### 5. Install FFmpeg
+
+FFmpeg and FFprobe are required for audio extraction and conversion.
+
+On Windows, download FFmpeg from:
+
+https://www.gyan.dev/ffmpeg/builds/
+
+Add the FFmpeg `bin` directory to your system PATH and verify:
+
+```bash
+ffmpeg -version
+ffprobe -version
+```
+
+### 6. Run the Application
 
 **Streamlit Web Interface:**
 
